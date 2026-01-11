@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Strona główna{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Saldo</h2>
+    <p><strong>{{ "%.2f"|format(balance) }} PLN</strong></p>
+  </section>
+
+  <section class="card">
+    <h2>Magazyn</h2>
+
+    {% if items and items|length > 0 %}
+      <div class="table">
+        <div class="row head">
+          <div>Produkt</div>
+          <div>Ilość</div>
+          <div>Ostatnia cena</div>
+        </div>
+
+        {% for it in items %}
+          <div class="row">
+            <div>{{ it.name }}</div>
+            <div>{{ it.qty }}</div>
+            <div>{{ "%.2f"|format(it.price) }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Brak produktów w magazynie.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Zakup</h2>
+    <form method="post" action="{{ url_for('zakup') }}">
+      <label>Nazwa produktu<br>
+        <input name="name" required>
+      </label>
+
+      <label>Cena<br>
+        <input name="price" required>
+      </label>
+
+      <label>Ilość<br>
+        <input name="qty" required>
+      </label>
+
+      <button type="submit">Zapisz zakup</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Sprzedaż</h2>
+    <form method="post" action="{{ url_for('sprzedaz') }}">
+      <label>Nazwa produktu<br>
+        <input name="name" required>
+      </label>
+
+      <label>Ilość<br>
+        <input name="qty" required>
+      </label>
+
+      <button type="submit">Zapisz sprzedaż</button>
+    </form>
+    <p class="muted">Sprzedaż liczy cenę z ostatniego zakupu produktu.</p>
+  </section>
+
+  <section class="card">
+    <h2>Zmiana salda</h2>
+    <form method="post" action="{{ url_for('saldo_change') }}">
+      <label>Wartość zmiany salda<br>
+        <input name="delta" required>
+      </label>
+
+      <button type="submit">Zapisz zmianę</button>
+    </form>
+  </section>
+{% endblock %}

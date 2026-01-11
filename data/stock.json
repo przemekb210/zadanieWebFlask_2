@@ -1,0 +1,14 @@
+{
+  "Długopis": {
+    "qty": 50,
+    "price": 2.5
+  },
+  "Zeszyt": {
+    "qty": 20,
+    "price": 5.0
+  },
+  "długopis": {
+    "qty": 10,
+    "price": 2.5
+  }
+}

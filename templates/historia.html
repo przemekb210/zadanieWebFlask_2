@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Historia{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Historia operacji</h2>
+    <p class="muted">Łącznie wpisów: {{ total }}</p>
+
+    <form onsubmit="goRange(); return false;">
+      <label>Zakres od<br>
+        <input id="from" placeholder="np. 1">
+      </label>
+
+      <label>Zakres do<br>
+        <input id="to" placeholder="np. 10">
+      </label>
+
+      <button type="submit">Pokaż</button>
+      <button type="button" onclick="goAll()">Pokaż całość</button>
+    </form>
+
+    <p class="muted">
+      Możliwy zakres: {% if total > 0 %}1–{{ total }}{% else %}0{% endif %}
+    </p>
+
+    {% if entries and entries|length > 0 %}
+      <div class="table">
+        <div class="row head">
+          <div>#</div>
+          <div>Czas</div>
+          <div>Typ</div>
+          <div>Opis</div>
+        </div>
+
+        {% for idx, e in entries %}
+          <div class="row">
+            <div>{{ idx }}</div>
+            <div>{{ e.ts }}</div>
+            <div>{{ e.kind }}</div>
+            <div>{{ e.message }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Brak wpisów w historii.</p>
+    {% endif %}
+  </section>
+
+  <script>
+    function goRange() {
+      const from = document.getElementById("from").value.trim();
+      const to = document.getElementById("to").value.trim();
+
+      if (from === "" || to === "") {
+        alert("Podaj oba pola: od i do.");
+        return;
+      }
+
+      window.location.href = "/historia/" + from + "/" + to + "/";
+    }
+
+    function goAll() {
+      window.location.href = "/historia/";
+    }
+  </script>
+{% endblock %}
